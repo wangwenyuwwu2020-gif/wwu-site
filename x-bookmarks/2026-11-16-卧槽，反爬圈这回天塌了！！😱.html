@@ -122,10 +122,10 @@ pre:hover > .expand-button {
 <p>过去搞 Browser Agent 或者大规模抓取，不是被 Chrome 几百兆的吃内存狂魔搞崩，就是被各种反爬系统拦得亲妈都不认识。</p>
 <p>Obscura 选了一条最硬核的底层重构之路：抛弃 Chromium，纯靠 Rust 搭配原生 V8 引擎，硬生生砸出了一套极致轻量的无头内核。</p>
 <p>这次大版本更新的实测数据堪称离谱：</p>
-<p>· 彻底摆脱 Chromium 掣肘：原生渲染引擎正式上线！完全不需要外部 Chrome 环境，靠内置引擎就能直接搞定截图、Live 推流、PDF 导出以及 DOM 解析。
-· 内存占用锐减 85%：传统无头 Chrome 随便一跑就是 200MB 起步，Obscura 硬是把运行内存压缩到了惊人的 30MB，安装包仅 70MB，一台入门级轻量 VPS 就能轻松并发上百个实例！
-· 极速秒开体验：网页加载仅需 85ms，启动时间从 Chrome 的 2 秒直降为零感秒开，抓取和交互效率原地起飞。
-· 军工级反风控体系：基于 BoringSSL 重新编译底层，自动伪装 TLS/JA3 指纹和硬件特征，强制锁定 event.isTrusted=true，原生屏蔽 webdriver 检测，并内置 3500+ 反爬探针黑名单，主流防护盾直接形同虚设。
+<p>· 彻底摆脱 Chromium 掣肘：原生渲染引擎正式上线！完全不需要外部 Chrome 环境，靠内置引擎就能直接搞定截图、Live 推流、PDF 导出以及 DOM 解析。<br/>
+· 内存占用锐减 85%：传统无头 Chrome 随便一跑就是 200MB 起步，Obscura 硬是把运行内存压缩到了惊人的 30MB，安装包仅 70MB，一台入门级轻量 VPS 就能轻松并发上百个实例！<br/>
+· 极速秒开体验：网页加载仅需 85ms，启动时间从 Chrome 的 2 秒直降为零感秒开，抓取和交互效率原地起飞。<br/>
+· 军工级反风控体系：基于 BoringSSL 重新编译底层，自动伪装 TLS/JA3 指纹和硬件特征，强制锁定 event.isTrusted=true，原生屏蔽 webdriver 检测，并内置 3500+ 反爬探针黑名单，主流防护盾直接形同虚设。<br/>
 · 零成本无缝迁移：原生兼容 CDP（Chrome DevTools 协议），你现有的 Playwright、Puppeteer 或 Coding Agent 工具链，只需改个端口就能直接平替，毫无迁移痛感！</p>
 <p>连 Cloudflare 官方在研发下一代无头浏览器引擎时，首个原型也是把 Obscura 移植到 Workers 上才跑通的。</p>
 <p>搞自动化爬虫、AI 网页操作 Agent 以及做风控对抗的兄弟，强烈建议立刻收藏！</p>

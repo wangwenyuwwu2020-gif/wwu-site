@@ -120,15 +120,15 @@ pre:hover > .expand-button {
 <p>成本：初始投入450加元，每月20加元（Ollama云/OpenRouter）</p>
 <p>模型组合：GLM-5（默认）、Kimi K2.5（复杂推理）、Claude Sonnet（编程）、MiniMax M2.7（语音播报）、GLM4-Flash（后台任务）</p>
 <p>涵盖了生活中的四个维度，居住、财务、健康、信息</p>
-<p>几个模块
-1、智能家居
+<p>几个模块<br/>
+1、智能家居<br/>
 通过Home Assistant连接Roborock扫地机器人、飞利浦Hue灯具、Govee温湿度计、Tapo摄像头、Google Nest Hub、Sonos音响，实现语音控制清洁、灯光、音乐、监控等功能</p>
-<p>2、财务追踪
+<p>2、财务追踪<br/>
 用Firefly III管理13个银行账户，自动同步交易、分类记账、预算管理（有65+条自动分类规则，4个月度预算）</p>
 <p>自建了Grafana仪表盘看消费+退休投资组合，比如我本月花了多少、各类消费占比、退休投资组合的涨跌趋势</p>
-<p>3、健康监测
+<p>3、健康监测<br/>
 Apple Health数据自动同步到InfluxDB，包含6个Grafana仪表盘（睡眠、HRV、心率、VO2 Max、运动、血氧），使用随机森林机器学习模型每周重新训练，预测睡眠质量并检测异常</p>
-<p>4、语音系统
+<p>4、语音系统<br/>
 本地Coqui TTS服务器支持58种声音和17种语言，为Telegram和Nest Hub生成语音播报，实现晨间简报自动播报</p>
 <p>记忆系统：三层架构包括每日Markdown日志、长期记忆文件（MEMORY.md）和ChromaDB向量数据库（1078个语义块）</p>
 <p>安全与监控：使用UFW防火墙、Cloudflare Access保护端点、本地InfluxDB绑定、Cloudflare隧道实现零端口暴露，并通过自定义Node.js仪表盘监控23个服务</p>
