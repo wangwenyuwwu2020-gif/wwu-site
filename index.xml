@@ -6,6 +6,30 @@
       <description>最近的10条笔记 on 巴别塔 · 娃娃鱼的个人知识库</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>老板管库APP设计</title>
+    <link>https://wwu.zz.cd/%E8%80%81%E6%9D%BF%E7%AE%A1%E5%BA%93APP%E8%AE%BE%E8%AE%A1</link>
+    <guid>https://wwu.zz.cd/%E8%80%81%E6%9D%BF%E7%AE%A1%E5%BA%93APP%E8%AE%BE%E8%AE%A1</guid>
+    <description><![CDATA[ 我跟大家讲一讲这个项目为什么要设计； 我姑的商店里面有非常多的商品，点货，记价这些事情比较原始，市面上的主流进销存系统首先第一点：价格很贵，一年的年费逼近5000块钱；第二点：学习成本很高，很多功能其实对于夫妻个体小店来说没有必要，但是在软件中占据很大的注意力空间。 所以，我想要向AI许愿一个偏向个体户的进销存系统，操作简单，价格便宜，这是最核心的要求。 设计风格 根据我非常多次的AI制造垃圾的经验来看，在前端的页面设计上，即使是非常优秀的SOTA模型，也没有办法做到长久的更新与维护（另外你还消耗不起）即使这个模型做出来的前端效果特别优秀。 除此之外如果是用一般的模型，AI味，交互反人类，频繁... ]]></description>
+    <pubDate>Sun, 27 Dec 2026 13:59:58 GMT</pubDate>
+  </item><item>
+    <title>考研</title>
+    <link>https://wwu.zz.cd/%E8%80%83%E7%A0%94</link>
+    <guid>https://wwu.zz.cd/%E8%80%83%E7%A0%94</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sun, 27 Dec 2026 12:48:20 GMT</pubDate>
+  </item><item>
+    <title>华为HCIE</title>
+    <link>https://wwu.zz.cd/%E5%8D%8E%E4%B8%BAHCIE</link>
+    <guid>https://wwu.zz.cd/%E5%8D%8E%E4%B8%BAHCIE</guid>
+    <description><![CDATA[  ]]></description>
+    <pubDate>Sun, 27 Dec 2026 12:48:15 GMT</pubDate>
+  </item><item>
+    <title>项目</title>
+    <link>https://wwu.zz.cd/%E9%A1%B9%E7%9B%AE</link>
+    <guid>https://wwu.zz.cd/%E9%A1%B9%E7%9B%AE</guid>
+    <description><![CDATA[ 以下出现的所有东西将会作为我所有的在大学里面尝试的实验或者是尝试，所有具有长线规划的事情，都是我的项目。 首先，钱是做任何事情的根本，如果没有钱很多机会都不会尝试。不要嫌弃不道德的钱，有人能给你钱那都是对于我能力的投资。 其次，不要把AI的能力当做是自己的能力。 在做一个实验当中我必须至少完成以下几个任务中的一个，否则就是在浪费时间和生命： 是否有经济效益？ 我是否能学到真本事？ 是否对于我未来的目标有帮助? 👇以下是我做的事情👇 AI模型人工智能YOLO漫画分镜切割 单片机学习 考研 华为HCIE[ ] 大学课程学习 手机服务器改造 老板管库APP设计 . ]]></description>
+    <pubDate>Sun, 27 Dec 2026 12:48:06 GMT</pubDate>
+  </item><item>
     <title>个人网站</title>
     <link>https://wwu.zz.cd/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99</link>
     <guid>https://wwu.zz.cd/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99</guid>
@@ -18,23 +42,11 @@
     <description><![CDATA[ 这台 Redmi Note 11 Pro 我打算一直插着电放在那儿，把它当成一台不靠电脑也能自己跑的小服务器。平时帮我存点东西、发发提醒、接接任务，也能跟平板和电脑配合着用。这样电脑不用一天到晚开着，很多活手机自己就能干，我也不用老是拿着手机在屏幕上点。 解锁和 root 是前面就先解决的事。BL 解开以后数据被清了一遍，这是正常代价；后面把修过的启动文件刷进去，拿到了 root，重启之后也确认过它还在，该开机自己起来的服务也能起来。接着我把远程连接、文件查看、消息提醒、同步这些常用服务装了进来，都设成开机自启。电脑这边现在能直接用 SSH 连上手机，把要检查和执行的指令发过去。 今天主要是在... ]]></description>
     <pubDate>Sun, 27 Dec 2026 07:01:32 GMT</pubDate>
   </item><item>
-    <title>老板管库</title>
-    <link>https://wwu.zz.cd/%E8%80%81%E6%9D%BF%E7%AE%A1%E5%BA%93</link>
-    <guid>https://wwu.zz.cd/%E8%80%81%E6%9D%BF%E7%AE%A1%E5%BA%93</guid>
-    <description><![CDATA[ 老板店里想有一套自己的进销存和收银工具，商品、开单、挂单、客户、进货、统计都能在手机或电脑上弄，不用一直绑在一台电脑上。我今天先把这套系统的底摸清楚：到底写到哪一步了，数据放在哪，哪里还没做完，接下来先动哪块最划算。 翻完才发现，它早就不是原来那套了 今天把整个项目只读翻了一遍，看了程序、说明文档、配置和数据库，也试着看服务有没有在跑。我原来还留着旧版的印象，以为就是个在浏览器里跑的小工具，结果查完才发现早就重做了：现在是手机和电脑都能用的客户端，后面跟着一个本地服务端和一份数据库。商品录入、拍照点货、收银结算、挂单、客户资料、进货单识别、统计导出、员工权限这些骨架都已经写出来了。 不过离真正... ]]></description>
-    <pubDate>Sun, 27 Dec 2026 07:01:32 GMT</pubDate>
-  </item><item>
     <title>()</title>
     <link>https://wwu.zz.cd/()</link>
     <guid>https://wwu.zz.cd/()</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Sun, 27 Dec 2026 06:58:02 GMT</pubDate>
-  </item><item>
-    <title>项目</title>
-    <link>https://wwu.zz.cd/%E9%A1%B9%E7%9B%AE</link>
-    <guid>https://wwu.zz.cd/%E9%A1%B9%E7%9B%AE</guid>
-    <description><![CDATA[ 以下出现的所有东西将会作为我所有的在大学里面尝试的实验或者是尝试，所有具有长线规划的事情，都是我的项目。 首先，钱是做任何事情的根本，如果没有钱很多机会都不会尝试。不要嫌弃不道德的钱，有人能给你钱那都是对于我能力的投资。 其次，不要把AI的能力当做是自己的能力。 在做一个实验当中我必须至少完成以下几个任务中的一个，否则就是在浪费时间和生命： 是否有经济效益？ 我是否能学到真本事？ 是否对于我未来的目标有帮助? 👇以下是我做的事情👇 AI模型人工智能YOLO漫画分镜切割 单片机学习 考研 华为HCIE[ ] 大学课程学习 手机服务器改造 老板管库 . ]]></description>
-    <pubDate>Sun, 27 Dec 2026 06:48:00 GMT</pubDate>
   </item><item>
     <title>欢迎来到巴别塔！</title>
     <link>https://wwu.zz.cd/</link>
@@ -53,18 +65,6 @@
     <guid>https://wwu.zz.cd/%E5%A4%A7%E5%AD%A6%E8%AF%BE%E7%A8%8B%E5%AD%A6%E4%B9%A0</guid>
     <description><![CDATA[  ]]></description>
     <pubDate>Thu, 17 Dec 2026 04:53:50 GMT</pubDate>
-  </item><item>
-    <title>Obsdian试验田</title>
-    <link>https://wwu.zz.cd/Obsdian%E8%AF%95%E9%AA%8C%E7%94%B0</link>
-    <guid>https://wwu.zz.cd/Obsdian%E8%AF%95%E9%AA%8C%E7%94%B0</guid>
-    <description><![CDATA[ Transclude of 时候打瞌睡大山洞暗示 你好 你还 引自 《金阁寺》 语言是一只被束缚的小鸟 . ]]></description>
-    <pubDate>Tue, 15 Dec 2026 11:53:52 GMT</pubDate>
-  </item><item>
-    <title>《金阁寺》</title>
-    <link>https://wwu.zz.cd/%E3%80%8A%E9%87%91%E9%98%81%E5%AF%BA%E3%80%8B</link>
-    <guid>https://wwu.zz.cd/%E3%80%8A%E9%87%91%E9%98%81%E5%AF%BA%E3%80%8B</guid>
-    <description><![CDATA[ 语言是一只被束缚的小鸟. ]]></description>
-    <pubDate>Tue, 15 Dec 2026 10:54:32 GMT</pubDate>
   </item>
     </channel>
   </rss>
