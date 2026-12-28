@@ -6,11 +6,35 @@
       <description>最近的10条笔记 on 巴别塔 · 娃娃鱼的个人知识库</description>
       <generator>Quartz -- quartz.jzhao.xyz</generator>
       <item>
+    <title>大学课程学习</title>
+    <link>https://wwu.zz.cd/%E5%A4%A7%E5%AD%A6%E8%AF%BE%E7%A8%8B%E5%AD%A6%E4%B9%A0</link>
+    <guid>https://wwu.zz.cd/%E5%A4%A7%E5%AD%A6%E8%AF%BE%E7%A8%8B%E5%AD%A6%E4%B9%A0</guid>
+    <description><![CDATA[ 12 月 28 日把学习通上的大学英语网课这一轮清完了。视频和听力音频 48 个任务点全播完，文档 75 个任务点也点完；能确定答案的 19 份章节测验和 4 份作业都交了，逐份回读有分，其中测验 17 份满分，另两份一份 80、一份 89.1 分。测验还剩 21 份没交：6 份是有一处拿不准、先放着不交，6 份要真人录音朗读或者交 Word 底稿、得我自己来，9 份主观题有草稿但不自动交。作业 44 项里 31 项完成，没完成的 13 项里有 2 项是主观翻译和写作要我自己补，另外 11 项已经过了平台的作答时间、交不了了。讨论区 12 个任务点没发帖，只留了草稿；人工智能那门课按我说的先没... ]]></description>
+    <pubDate>Mon, 28 Dec 2026 16:04:36 GMT</pubDate>
+  </item><item>
     <title>AI短剧学习</title>
     <link>https://wwu.zz.cd/AI%E7%9F%AD%E5%89%A7%E5%AD%A6%E4%B9%A0</link>
     <guid>https://wwu.zz.cd/AI%E7%9F%AD%E5%89%A7%E5%AD%A6%E4%B9%A0</guid>
     <description><![CDATA[ 学校给了我一个学习的机会，去做一个面向海外的AI短剧。怎么说呢，我把剧本拿过来，各位可以看一下： W1-5集剧本.docxWord · 34.4 KB 怎么说呢……Token居然不报销，可恶啊…… 感觉尺度非常大，而且无论从审美上也好，还是剧情上也好，都和国内传统的短剧不太一样。 我在做之前有想过两种方式，一种是通过Minimax Desgin这样的专业的软件，要么直接就是用这个Prompt提示词来进行。怎么说呢……前者的东西我的电脑cover不住。如果能赚的话，我绝对要买一套好一点的电脑。 我先去B站上面浏览了一下国外比较流行的短剧的人物的共性，我觉得啊，相比国内的白富美，任务的设计其实可以... ]]></description>
-    <pubDate>Mon, 28 Dec 2026 12:09:25 GMT</pubDate>
+    <pubDate>Mon, 28 Dec 2026 16:04:31 GMT</pubDate>
+  </item><item>
+    <title>Obsidian段落引用插件</title>
+    <link>https://wwu.zz.cd/Obsidian%E6%AE%B5%E8%90%BD%E5%BC%95%E7%94%A8%E6%8F%92%E4%BB%B6</link>
+    <guid>https://wwu.zz.cd/Obsidian%E6%AE%B5%E8%90%BD%E5%BC%95%E7%94%A8%E6%8F%92%E4%BB%B6</guid>
+    <description><![CDATA[ 看笔记的时候经常想引用另一篇里的一句话，以前只能整篇链接过去，或者复制粘贴一段，过几天就忘了是从哪儿来的。所以我一直想给自己的笔记软件做一个插件：写东西的时候按个快捷键，把另一篇笔记按限定区域弹出来，选一段划线，就插成一个带出处的引用块，点击还能跳回原文那一段。只准用公开的接口，电脑和手机都得能用。 插件前阵子已经装进我的库里用起来了。今天主要是修我实际用着用着发现的三个毛病：在中文旁边点加粗，粗的范围会错位，还会露出一串星号；把一段话居中之后再加粗，又跑到左边去了；还有居中一段，下面没选中的段落也跟着被一起居中了。一开始我以为是插件把那些格式符号藏起来弄坏的，查了一圈才发现加粗和裸露星号是笔... ]]></description>
+    <pubDate>Mon, 28 Dec 2026 16:04:31 GMT</pubDate>
+  </item><item>
+    <title>学校课表订阅</title>
+    <link>https://wwu.zz.cd/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E8%A1%A8%E8%AE%A2%E9%98%85</link>
+    <guid>https://wwu.zz.cd/%E5%AD%A6%E6%A0%A1%E8%AF%BE%E8%A1%A8%E8%AE%A2%E9%98%85</guid>
+    <description><![CDATA[ 教务系统里的课表是会变的。哪门课从周二挪到了周五、哪一周的课提前上，全靠课上听通知或者自己上系统翻。我干脆想把它变成一条链接，像订阅播客一样塞进手机和电脑的日历里：学校那边一调课，我这边能自动跟上；但变了不能悄悄就变，得有人告诉我一声，没变的时候别来烦我。 先花时间把教务系统摸了一遍。课表页面就是普通的网页表格，得先过学校的统一身份认证，我直接用了电脑浏览器里已经登着的状态只读去看，没碰账号密码。按周、按学期的课表里写着课程名、老师、教室、周次、星期和第几节，够拼出日历事件了；只是每学期哪天开学它不直接给，得按校历自己配，像军训这种没排时间的课也没法变成定时事件。调课倒是会直接反映在课表上：已... ]]></description>
+    <pubDate>Mon, 28 Dec 2026 16:04:31 GMT</pubDate>
+  </item><item>
+    <title>个人网站</title>
+    <link>https://wwu.zz.cd/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99</link>
+    <guid>https://wwu.zz.cd/%E4%B8%AA%E4%BA%BA%E7%BD%91%E7%AB%99</guid>
+    <description><![CDATA[ 个人网站是我放到网上的一个固定地方，用来放自己的介绍、项目和知识库里的东西。今天网站页面本身没动，我是在查一件更底层的事：知识库到底还在不在、放在哪，平时怎么把库里的东西送到网站上去，还有手机和电脑之间该怎么同步。 库没丢，只是门还指着旧地方 一开始是知识库看起来空了。我顺着之前备份到移动硬盘的记录找过去，整个库都还在 D 盘的备份目录里，笔记、配置和附件都齐全，并没有丢。是电脑上的笔记软件还记着原来的 C 盘桌面路径，那个目录已经删了，所以打不开。后来我又把电脑里别的目录翻了一遍，除了网站发布用的那一部分旧内容，没有找到另一个完整库。 顺手也把这个库的结构和发布规则看明白了。根目录的“项目”... ]]></description>
+    <pubDate>Mon, 28 Dec 2026 16:04:31 GMT</pubDate>
   </item><item>
     <title>未命名 1</title>
     <link>https://wwu.zz.cd/%E6%9C%AA%E5%91%BD%E5%90%8D-1</link>
@@ -41,30 +65,6 @@
     <guid>https://wwu.zz.cd/%E9%A1%B9%E7%9B%AE</guid>
     <description><![CDATA[ 以下出现的所有东西将会作为我所有的在大学里面尝试的实验或者是尝试，所有具有长线规划的事情，都是我的项目。 首先，钱是做任何事情的根本，如果没有钱很多机会都不会尝试。不要嫌弃不道德的钱，有人能给你钱那都是对于我能力的投资。 其次，不要把AI的能力当做是自己的能力。 在做一个实验当中我必须至少完成以下几个任务中的一个，否则就是在浪费时间和生命： 是否有经济效益？ 我是否能学到真本事？ 是否对于我未来的目标有帮助? 👇以下是我做的事情👇 AI模型人工智能YOLO漫画分镜切割 单片机学习 考研 华为HCIE[] 大学课程学习 手机服务器改造 老板管库APP设计 学校课表订阅 Obsidian段落引... ]]></description>
     <pubDate>Mon, 28 Dec 2026 10:18:47 GMT</pubDate>
-  </item><item>
-    <title>欢迎来到巴别塔！</title>
-    <link>https://wwu.zz.cd/</link>
-    <guid>https://wwu.zz.cd/</guid>
-    <description><![CDATA[ 你好，我是王文宇，这个是我的知识库，这是我的一切。 这个知识库设计的目的，是为了实现以下几个功能： 和AI同步 衡量我自己的学习内容 时刻记录我做的项目的进度 无时无刻的输入与输入，还有反思自己 整理我的东西 Obsdian试验田 👇首先，这里是一个导航。 内容素材库 个人信息 项目 书库导航 学习 公众号文章. ]]></description>
-    <pubDate>Mon, 28 Dec 2026 02:43:07 GMT</pubDate>
-  </item><item>
-    <title>欢迎来到巴别塔！</title>
-    <link>https://wwu.zz.cd/%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E5%B7%B4%E5%88%AB%E5%A1%94%EF%BC%81</link>
-    <guid>https://wwu.zz.cd/%E6%AC%A2%E8%BF%8E%E6%9D%A5%E5%88%B0%E5%B7%B4%E5%88%AB%E5%A1%94%EF%BC%81</guid>
-    <description><![CDATA[ 你好，我是王文宇，这个是我的知识库，这是我的一切。 这个知识库设计的目的，是为了实现以下几个功能： 和AI同步 衡量我自己的学习内容 时刻记录我做的项目的进度 无时无刻的输入与输入，还有反思自己 整理我的东西 Obsdian试验田 👇首先，这里是一个导航。 内容素材库 个人信息 项目 书库导航 学习 公众号文章. ]]></description>
-    <pubDate>Mon, 28 Dec 2026 02:43:07 GMT</pubDate>
-  </item><item>
-    <title>公众号文章</title>
-    <link>https://wwu.zz.cd/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0/</link>
-    <guid>https://wwu.zz.cd/%E5%85%AC%E4%BC%97%E5%8F%B7%E6%96%87%E7%AB%A0/</guid>
-    <description><![CDATA[ 我叫娃娃鱼就行，发在微信公众号上的文章归档 ]]></description>
-    <pubDate>Mon, 28 Dec 2026 02:30:00 GMT</pubDate>
-  </item><item>
-    <title>Obsidian段落引用插件</title>
-    <link>https://wwu.zz.cd/Obsidian%E6%AE%B5%E8%90%BD%E5%BC%95%E7%94%A8%E6%8F%92%E4%BB%B6</link>
-    <guid>https://wwu.zz.cd/Obsidian%E6%AE%B5%E8%90%BD%E5%BC%95%E7%94%A8%E6%8F%92%E4%BB%B6</guid>
-    <description><![CDATA[ 看笔记的时候经常想引用另一篇里的一句话，以前只能整篇链接过去，或者复制粘贴一段，过几天就忘了是从哪儿来的。所以我一直想给自己的笔记软件做一个插件：写东西的时候按个快捷键，把另一篇笔记按限定区域弹出来，选一段划线，就插成一个带出处的引用块，点击还能跳回原文那一段。只准用公开的接口，电脑和手机都得能用。 插件前阵子已经装进我的库里用起来了。今天主要是修我实际用着用着发现的三个毛病：在中文旁边点加粗，粗的范围会错位，还会露出一串星号；把一段话居中之后再加粗，又跑到左边去了；还有居中一段，下面没选中的段落也跟着被一起居中了。一开始我以为是插件把那些格式符号藏起来弄坏的，查了一圈才发现加粗和裸露星号是笔... ]]></description>
-    <pubDate>Sun, 27 Dec 2026 16:04:08 GMT</pubDate>
   </item>
     </channel>
   </rss>
