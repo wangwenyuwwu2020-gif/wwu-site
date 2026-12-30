@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>巴别塔 · 娃娃鱼的个人知识库 · 书库导航</title>
+    <link>https://wwu.zz.cd/%E4%B9%A6%E5%BA%93%E5%AF%BC%E8%88%AA</link>
+    <description>「书库导航」分区的订阅源</description>
+    <language>zh-CN</language>
+    <generator>Quartz</generator>
+    <lastBuildDate>Wed, 30 Dec 2026 06:11:13 GMT</lastBuildDate>
+    <atom:link href="https://wwu.zz.cd/feeds/%E4%B9%A6%E5%BA%93%E5%AF%BC%E8%88%AA.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>书库导航</title>
+      <link>https://wwu.zz.cd/%E4%B9%A6%E5%BA%93%E5%AF%BC%E8%88%AA</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/%E4%B9%A6%E5%BA%93%E5%AF%BC%E8%88%AA</guid>
+      <pubDate>Tue, 29 Dec 2026 19:06:22 GMT</pubDate>
+      <description><![CDATA[是的，这个是书库的导航，我阅读了什么书，干啥如何，都会写在这里； 《金阁寺》 《傲慢与偏见》]]></description>
+
+      <content:encoded><![CDATA[<p>是的，这个是书库的导航，我阅读了什么书，干啥如何，都会写在这里；</p>
+<p><a href="./《金阁寺》" class="internal alias" data-slug="《金阁寺》">《金阁寺》</a><br>
+《傲慢与偏见》</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>《金阁寺》</title>
+      <link>https://wwu.zz.cd/%E3%80%8A%E9%87%91%E9%98%81%E5%AF%BA%E3%80%8B</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/%E3%80%8A%E9%87%91%E9%98%81%E5%AF%BA%E3%80%8B</guid>
+      <pubDate>Tue, 15 Dec 2026 10:54:32 GMT</pubDate>
+      <description><![CDATA[语言是一只被束缚的小鸟]]></description>
+
+      <content:encoded><![CDATA[<p><strong>语言是一只被束缚的小鸟</strong></p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>

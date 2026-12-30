@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>巴别塔 · 娃娃鱼的个人知识库 · 【书架】</title>
+    <link>https://wwu.zz.cd/%E3%80%90%E4%B9%A6%E6%9E%B6%E3%80%91/</link>
+    <description>「【书架】」分区的订阅源</description>
+    <language>zh-CN</language>
+    <generator>Quartz</generator>
+    <lastBuildDate>Wed, 30 Dec 2026 06:11:12 GMT</lastBuildDate>
+    <atom:link href="https://wwu.zz.cd/feeds/%E3%80%90%E4%B9%A6%E6%9E%B6%E3%80%91.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>书架导航</title>
+      <link>https://wwu.zz.cd/%E3%80%90%E4%B9%A6%E6%9E%B6%E3%80%91/%E4%B9%A6%E6%9E%B6%E5%AF%BC%E8%88%AA</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/%E3%80%90%E4%B9%A6%E6%9E%B6%E3%80%91/%E4%B9%A6%E6%9E%B6%E5%AF%BC%E8%88%AA</guid>
+      <pubDate>Tue, 29 Dec 2026 19:06:22 GMT</pubDate>
+      <description><![CDATA[这个书架是我所有我阅读的书目，我每一次读的书我都会放到这个这个书架里面，🟡每次读一本书，就会创建一个书架。 《乒乓》]]></description>
+
+      <content:encoded><![CDATA[<p>这个书架是我所有我阅读的书目，我每一次读的书我都会放到这个这个书架里面，<span class="text-highlight">🟡每次读一本书，就会创建一个书架。</span></p>
+<p>《乒乓》</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>《乒乓》分析</title>
+      <link>https://wwu.zz.cd/%E3%80%90%E4%B9%A6%E6%9E%B6%E3%80%91/%E3%80%8A%E4%B9%92%E4%B9%93%E3%80%8B/%E3%80%8A%E4%B9%92%E4%B9%93%E3%80%8B%E5%88%86%E6%9E%90</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/%E3%80%90%E4%B9%A6%E6%9E%B6%E3%80%91/%E3%80%8A%E4%B9%92%E4%B9%93%E3%80%8B/%E3%80%8A%E4%B9%92%E4%B9%93%E3%80%8B%E5%88%86%E6%9E%90</guid>
+      <pubDate>Sat, 28 Nov 2026 09:36:24 GMT</pubDate>
+      <description><![CDATA[]]></description>
+
+
+    </item>
+  </channel>
+</rss>

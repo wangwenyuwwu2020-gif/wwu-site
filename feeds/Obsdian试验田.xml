@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>巴别塔 · 娃娃鱼的个人知识库 · Obsdian试验田</title>
+    <link>https://wwu.zz.cd/Obsdian%E8%AF%95%E9%AA%8C%E7%94%B0</link>
+    <description>「Obsdian试验田」分区的订阅源</description>
+    <language>zh-CN</language>
+    <generator>Quartz</generator>
+    <lastBuildDate>Wed, 30 Dec 2026 06:11:12 GMT</lastBuildDate>
+    <atom:link href="https://wwu.zz.cd/feeds/Obsdian%E8%AF%95%E9%AA%8C%E7%94%B0.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Obsdian试验田</title>
+      <link>https://wwu.zz.cd/Obsdian%E8%AF%95%E9%AA%8C%E7%94%B0</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/Obsdian%E8%AF%95%E9%AA%8C%E7%94%B0</guid>
+      <pubDate>Tue, 15 Dec 2026 11:53:52 GMT</pubDate>
+      <description><![CDATA[Transclude of 时候打瞌睡大山洞暗示 你好 你还 引自 《金阁寺》 语言是一只被束缚的小鸟]]></description>
+
+      <content:encoded><![CDATA[<p></p><blockquote class="transclude" data-url="时候打瞌睡大山洞暗示" data-block="" data-embed-alias="undefined"><a href="./时候打瞌睡大山洞暗示" class="transclude-inner internal alias" data-slug="时候打瞌睡大山洞暗示">Transclude of 时候打瞌睡大山洞暗示</a></blockquote><p></p>
+<p>你好<br>
+<a href="./暗示德哈卡是的" class="internal alias" data-slug="暗示德哈卡是的">你还</a></p>
+<blockquote class="callout para-quote" data-callout="para-quote">
+<div class="callout-title">
+                  <div class="callout-icon"></div>
+                  <div class="callout-title-inner"><p>引自 <a href="./《金阁寺》#pq-9lz969" class="internal alias" data-slug="《金阁寺》">《金阁寺》</a></p></div>
+                  
+                </div>
+<div class="callout-content">
+<p>语言是一只被束缚的小鸟</p>
+</div>
+</blockquote>]]></content:encoded>
+    </item>
+    <item>
+      <title>《金阁寺》</title>
+      <link>https://wwu.zz.cd/%E3%80%8A%E9%87%91%E9%98%81%E5%AF%BA%E3%80%8B</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/%E3%80%8A%E9%87%91%E9%98%81%E5%AF%BA%E3%80%8B</guid>
+      <pubDate>Tue, 15 Dec 2026 10:54:32 GMT</pubDate>
+      <description><![CDATA[语言是一只被束缚的小鸟]]></description>
+
+      <content:encoded><![CDATA[<p><strong>语言是一只被束缚的小鸟</strong></p>]]></content:encoded>
+    </item>
+    <item>
+      <title>暗示德哈卡是的</title>
+      <link>https://wwu.zz.cd/%E6%9A%97%E7%A4%BA%E5%BE%B7%E5%93%88%E5%8D%A1%E6%98%AF%E7%9A%84</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/%E6%9A%97%E7%A4%BA%E5%BE%B7%E5%93%88%E5%8D%A1%E6%98%AF%E7%9A%84</guid>
+      <pubDate>Tue, 15 Dec 2026 10:20:32 GMT</pubDate>
+      <description><![CDATA[暗示显卡神经酰胺可塑性]]></description>
+
+      <content:encoded><![CDATA[<p>暗示显卡神经酰胺可塑性</p>]]></content:encoded>
+    </item>
+    <item>
+      <title>时候打瞌睡大山洞暗示</title>
+      <link>https://wwu.zz.cd/%E6%97%B6%E5%80%99%E6%89%93%E7%9E%8C%E7%9D%A1%E5%A4%A7%E5%B1%B1%E6%B4%9E%E6%9A%97%E7%A4%BA</link>
+      <guid isPermaLink="true">https://wwu.zz.cd/%E6%97%B6%E5%80%99%E6%89%93%E7%9E%8C%E7%9D%A1%E5%A4%A7%E5%B1%B1%E6%B4%9E%E6%9A%97%E7%A4%BA</guid>
+      <pubDate>Tue, 15 Dec 2026 05:37:20 GMT</pubDate>
+      <description><![CDATA[这是里面的一句话 这是里面的第二句话 这是里面的第三句话，超级好的一句话]]></description>
+
+      <content:encoded><![CDATA[<p>这是里面的一句话</p>
+<p>这是里面的第二句话</p>
+<p id="wqq">这是里面的第三句话，超级好的一句话</p>]]></content:encoded>
+    </item>
+  </channel>
+</rss>
