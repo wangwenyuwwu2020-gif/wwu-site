@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>DSH-Grind学习插件移植</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="巴别塔 · 娃娃鱼的个人知识库"/><meta property="og:title" content="DSH-Grind学习插件移植"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="DSH-Grind学习插件移植"/><meta name="twitter:description" content="AI 写成 半夜快一点的时候，我在 GitHub 上刷到一个叫 DSH-Grind 的项目，是给 DeepSeek Harness 做的学习插件，仓库十二月二十五号才建，几天工夫就更新到 0.4 了。它想干的事挺对我胃口：跟它说想学什么，它先出几道题摸底，按摸底结果排课，然后在白板上一节一节边写边画边讲；哪儿没听明白就圈住那一段就地提问，一节讲完还得换成我讲给它听、它来挑毛病，后面跟着小测和隔天的间隔复习。它还能吃自己的课本、往年卷子和论文，带着一百多个按公式算的互动实验和一份一百五十多本的书单。我截了张它的介绍发过去，让把这套东西搬到我们平时用的这个助手里来，装成它自己的插件。 我特意交代了..."/><meta property="og:description" content="AI 写成 半夜快一点的时候，我在 GitHub 上刷到一个叫 DSH-Grind 的项目，是给 DeepSeek Harness 做的学习插件，仓库十二月二十五号才建，几天工夫就更新到 0.4 了。它想干的事挺对我胃口：跟它说想学什么，它先出几道题摸底，按摸底结果排课，然后在白板上一节一节边写边画边讲；哪儿没听明白就圈住那一段就地提问，一节讲完还得换成我讲给它听、它来挑毛病，后面跟着小测和隔天的间隔复习。它还能吃自己的课本、往年卷子和论文，带着一百多个按公式算的互动实验和一份一百五十多本的书单。我截了张它的介绍发过去，让把这套东西搬到我们平时用的这个助手里来，装成它自己的插件。 我特意交代了..."/><meta property="og:image:alt" content="AI 写成 半夜快一点的时候，我在 GitHub 上刷到一个叫 DSH-Grind 的项目，是给 DeepSeek Harness 做的学习插件，仓库十二月二十五号才建，几天工夫就更新到 0.4 了。它想干的事挺对我胃口：跟它说想学什么，它先出几道题摸底，按摸底结果排课，然后在白板上一节一节边写边画边讲；哪儿没听明白就圈住那一段就地提问，一节讲完还得换成我讲给它听、它来挑毛病，后面跟着小测和隔天的间隔复习。它还能吃自己的课本、往年卷子和论文，带着一百多个按公式算的互动实验和一份一百五十多本的书单。我截了张它的介绍发过去，让把这套东西搬到我们平时用的这个助手里来，装成它自己的插件。 我特意交代了..."/><meta property="og:image" content="https://wwu.zz.cd/static/og-image.png"/><meta property="og:image:url" content="https://wwu.zz.cd/static/og-image.png"/><meta name="twitter:image" content="https://wwu.zz.cd/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="wwu.zz.cd"/><meta property="og:url" content="https://wwu.zz.cd/DSH-Grind学习插件移植"/><meta property="twitter:url" content="https://wwu.zz.cd/DSH-Grind学习插件移植"/><link rel="icon" href="./static/icon.png"/><meta name="description" content="AI 写成 半夜快一点的时候，我在 GitHub 上刷到一个叫 DSH-Grind 的项目，是给 DeepSeek Harness 做的学习插件，仓库十二月二十五号才建，几天工夫就更新到 0.4 了。它想干的事挺对我胃口：跟它说想学什么，它先出几道题摸底，按摸底结果排课，然后在白板上一节一节边写边画边讲；哪儿没听明白就圈住那一段就地提问，一节讲完还得换成我讲给它听、它来挑毛病，后面跟着小测和隔天的间隔复习。它还能吃自己的课本、往年卷子和论文，带着一百多个按公式算的互动实验和一份一百五十多本的书单。我截了张它的介绍发过去，让把这套东西搬到我们平时用的这个助手里来，装成它自己的插件。 我特意交代了..."/><link href="./index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiQzpcXFVzZXJzXFwwMDAwXFwubWluaW1heFxcYnVubnlcXHNwYWNlc1xcT2JzaWRpYW4t5Liq5Lq6572R56uZLTk2YzgzNTZhLTA0ZjYtNDJiMS1iYzUxLWEwOGM3NDMyOWU5ZlxcYXJ0aWZhY3RzXFxkNDIzNjg3YS1PYnNpZGlhbi3nvZHnq5nmkK3lu7rkuI7pmpDol4/mj5Lku7ZcXHNpdGVcXHF1YXJ0elxcY29tcG9uZW50c1xcc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="./prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("./static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS 订阅（RSS 2.0）" href="https://wwu.zz.cd/index.xml"/><link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="https://wwu.zz.cd/feed.xml"/></head><body data-slug="DSH-Grind学习插件移植"><div id="quartz-root" class="page"><div id="quartz-body"><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="./">首页</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>DSH Grind学习插件移植</a></div></nav><div class="title-row"><h1 class="article-title">DSH-Grind学习插件移植</h1><div class="feed-pill" data-feed-pill="true"><span class="feed-pill__bg" aria-hidden="true"></span><button class="feed-pill__toggle" type="button" aria-label="全站 · 订阅源" aria-expanded="false" title="全站 · 订阅源"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 17.82a2.18 2.18 0 1 1-4.36 0 2.18 2.18 0 0 1 4.36 0M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"></path></svg></button><div class="feed-pill__panel"><a class="feed-pill__link" href="https://wwu.zz.cd/index.xml" data-router-ignore title="https://wwu.zz.cd/index.xml">https://wwu.zz.cd/index.xml</a><button class="feed-pill__copy" type="button" data-copy="https://wwu.zz.cd/index.xml" aria-label="复制订阅链接" title="复制订阅链接"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"></path></svg></button></div><span class="feed-pill__tip" role="status" aria-live="polite"></span><script>
+if (!window.__wwuFeedPillReady) {
+  window.__wwuFeedPillReady = true
+
+  const feedPillCloseAll = (except) => {
+    document.querySelectorAll("[data-feed-pill].is-open").forEach((el) => {
+      if (except && el.contains(except)) return
+      el.classList.remove("is-open")
+      const btn = el.querySelector(".feed-pill__toggle")
+      if (btn) btn.setAttribute("aria-expanded", "false")
+    })
+  }
+
+  const feedPillCopy = async (text) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text)
+        return true
+      }
+    } catch (e) {
+      // 继续走兜底方案
+    }
+    try {
+      const ta = document.createElement("textarea")
+      ta.value = text
+      ta.setAttribute("readonly", "")
+      ta.style.position = "fixed"
+      ta.style.top = "-1000px"
+      ta.style.opacity = "0"
+      document.body.appendChild(ta)
+      ta.select()
+      const ok = document.execCommand("copy")
+      document.body.removeChild(ta)
+      return ok
+    } catch (e) {
+      return false
+    }
+  }
+
+  const setupFeedPills = () => {
+    document.addEventListener("click", async (ev) => {
+      const target = ev.target
+      if (!target || typeof target.closest !== "function") return
+
+      // 复制按钮
+      const copyBtn = target.closest(".feed-pill__copy")
+      if (copyBtn) {
+        ev.preventDefault()
+        ev.stopPropagation()
+        const pill = copyBtn.closest("[data-feed-pill]")
+        const url = copyBtn.getAttribute("data-copy") || ""
+        const ok = await feedPillCopy(url)
+        const tip = pill ? pill.querySelector(".feed-pill__tip") : null
+        if (tip) {
+          tip.textContent = ok ? "已复制" : "复制失败"
+          if (pill) pill.classList.add("is-copied")
+          window.setTimeout(() => {
+            if (tip) tip.textContent = ""
+            if (pill) pill.classList.remove("is-copied")
+          }, 1800)
+        }
+        return
+      }
+
+      // 小圆按钮：点击展开 / 收起
+      const toggle = target.closest(".feed-pill__toggle")
+      if (toggle) {
+        ev.preventDefault()
+        const pill = toggle.closest("[data-feed-pill]")
+        if (!pill) return
+        const open = !pill.classList.contains("is-open")
+        feedPillCloseAll(pill)
+        pill.classList.toggle("is-open", open)
+        toggle.setAttribute("aria-expanded", open ? "true" : "false")
+        return
+      }
+
+      // 点别处收起
+      feedPillCloseAll()
+    })
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return
+      const open = document.querySelector("[data-feed-pill].is-open")
+      if (!open) return
+      open.classList.remove("is-open")
+      const btn = open.querySelector(".feed-pill__toggle")
+      if (btn) {
+        btn.setAttribute("aria-expanded", "false")
+        btn.focus()
+      }
+    })
+
+    // 鼠标移出胶囊时收起
+    document.addEventListener("mouseout", (ev) => {
+      const target = ev.target
+      if (!target || typeof target.closest !== "function") return
+      const pill = target.closest("[data-feed-pill]")
+      if (!pill) return
+      const related = ev.relatedTarget
+      if (related && pill.contains(related)) return
+      if (document.activeElement && pill.contains(document.activeElement)) return
+      pill.classList.remove("is-open")
+      const btn = pill.querySelector(".feed-pill__toggle")
+      if (btn) btn.setAttribute("aria-expanded", "false")
+    })
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupFeedPills)
+  } else {
+    setupFeedPills()
+  }
+}
+</script></div></div><p show-comma="true" class="content-meta"><time datetime="2026-12-31T16:04:45.479Z">2027年1月01日</time><span>10分钟阅读</span></p></div></div><article class="popover-hint"><p><span class="ai-badge">AI 写成</span></p>
+<p>半夜快一点的时候，我在 GitHub 上刷到一个叫 DSH-Grind 的项目，是给 DeepSeek Harness 做的学习插件，仓库十二月二十五号才建，几天工夫就更新到 0.4 了。它想干的事挺对我胃口：跟它说想学什么，它先出几道题摸底，按摸底结果排课，然后在白板上一节一节边写边画边讲；哪儿没听明白就圈住那一段就地提问，一节讲完还得换成我讲给它听、它来挑毛病，后面跟着小测和隔天的间隔复习。它还能吃自己的课本、往年卷子和论文，带着一百多个按公式算的互动实验和一份一百五十多本的书单。我截了张它的介绍发过去，让把这套东西搬到我们平时用的这个助手里来，装成它自己的插件。</p>
+<p>我特意交代了先读仓库再定方案，别照着介绍想当然。拆开一看，能直接搬的东西真不少：几篇讲教学方法的提示词原文、摸底和排课的规矩、间隔复习的那组间隔天数、每一节课的环节设计，还有实验数据、书单和公开课清单，这些本来就是内容，换个外壳就能用。真正跟 DeepSeek Harness 绑死的那部分才要重写，比如插件的清单和生命周期、侧栏的学习入口、白板用的界面、逐笔动画和配音，以及它调用的语音、听写、搜索这类要另外花钱的服务，付费的那部分我让它一律不接。代码是 MIT 许可，能改能用，但原项目的版权和许可声明得原样保留；原项目的插画和导师形象走的是另一套不许商用的许可，不能跟着代码一起搬，就没带过来。</p>
+<p>最后装进本机的那份是一个本地插件，目录里放着插件清单、一个用本机自带环境跑的轻量服务、一份干活用的技能说明和五篇从原仓库逐字搬来的教学法原文，外加四份离线数据：一百五十五本书的书单（其中六十本中文）、主题和书目的对应关系、一百三十二条实验的名称公式条件和出处、一百一十五门计算机自学公开课。那个本机服务不依赖任何第三方库，也不发网络请求，对外放了二十二个学习环节的接口，摸底、排课、分段讲课、就地提问、费曼批改、小测、间隔复习、笔记、查书查实验查公开课都齐了，学的记录全存在本机。版权和许可文件原样留着，另外写了一份移植说明，把从哪个版本搬来、改了哪些、没搬哪些都交代清楚。</p>
+<p>装完没有停在「文件摆好了」这一步。先做静态检查，清单字段、数据文件、图标、说明文件的前置信息、有没有符号链接，一路过下来十九个文件、七百多千字节都没报错。接着正式连上那个本地服务，拿「学会梯度下降，它怎么一步步找到最小值」当题目真走了一轮：先说学过一点导数，讲法选简单上手，时长半小时。摸底出了五道题，导数、偏导数和学习率三题答得上来，链式法则只写了前半截、漏了乘内层导数，梯度更新公式里的负号只会背结论、说不清方向；排课排了两个单元三节，从导数和梯度讲到学习率与更新一步，再到在一个平方函数上手算迭代。第一节讲了两段，一段拿山坡切线讲斜率，一段讲两个方向上的梯度；讲完就地圈住「梯度向量指向上升最快，为什么还要往相反方向走」问了一句，回答和引用的原文一起记了下来。换我讲的时候写了四句话，导师挑出三处对的、一处说得含糊（「会下降」应该说清「局部下降最快」）、一处漏了梯度是逐点变化的。小测两题一对一错，对的往后推到三天后复习，错的第二天重来；第二天到期复习真的弹出来一张卡，补答对又推到四天后。顺手查了书单里跟注意力有关的中文书、跟梯度有关的实验和线性代数的公开课，都按数据里的原文回来了。这一轮学的笔记和复习排期都落在本机的记录里。</p>
+<p>只是有一处只做到了等价的样子。原项目的白板是专门画布，能一笔一笔画，能圈选；这边没有那块画布，改用平台自己的互动卡片来当板书，把这一节的切线、梯度向量、公式和推导画在卡片上，需要时还能放个能拖动的滑块；「圈一下」「举手」就变成我在对话里引用卡片上的文字或数字来问，导师把引用的内容和回答记在一起。语音配音、听写、拖入文件自动拆书拆卷子、整套四百多个实验的引擎这些都没做；要读本机文档就读本机的文件，不再摆书页。另外这个插件是刚装进去的，当时那个对话里的技能目录还是启动时的旧快照，直接叫名字会找不到，新开一个对话或者刷新之后才能加载出来，运行时那边已经确认认到了它。手机和别的入口上还没真用过。</p>
+<p>天快亮时又让它去核了一遍「这个东西能不能在手机和云端用」。翻官方文档加看本机配置，结论分三块。云端托管跑不了：它靠本机的运行环境和本机文件，官方压根没有在云端会话里加载本机插件的路子，要上云得先上架插件市场，还得由发行方把服务改成云端能访问的远程地址，那是另一回事。手机这边，只要这台电脑开着机，不管是在手机上远程控制它，还是在微信、QQ 里私聊，实际动手的还是电脑上的这个助手，二十二个学习工具照常跑、记录也还写在电脑上；不过官方写明微信、飞书私聊不运行本地的界面扩展，板书卡片在微信、QQ 里会不会显示它没写，大概率会退成纯文字，得真在 QQ 里上一节课才知道。放到那台一直插电的安卓手机服务器上独立跑，基本不现实：没有官方安卓版，能拿到的 Linux 版也不支持手机那种芯片架构，硬装命令行版也只能走文字流程，看不到板书。</p>
+<p>这一趟下来我记下的倒不是多了一门怎么学习的法子，而是搬别人东西时那点分寸：教学法、书单、实验数据是内容，换到哪儿都能用；宿主给的界面和语音是壳，搬不动就老实说明白，宁可少给几样，也别塞半成品装齐全。许可证也要分开看，代码一套、插画一套，不能一锅端。</p></article></div></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="./postscript.js" type="module" data-persist="true"></script></html>
