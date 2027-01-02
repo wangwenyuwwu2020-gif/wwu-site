@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh" dir="ltr"><head><title>路由器重构</title><meta charset="utf-8"/><link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin="anonymous"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/><meta name="og:site_name" content="巴别塔 · 娃娃鱼的个人知识库"/><meta property="og:title" content="路由器重构"/><meta property="og:type" content="website"/><meta name="twitter:card" content="summary_large_image"/><meta name="twitter:title" content="路由器重构"/><meta name="twitter:description" content="AI 写成 家里那台刷了 OpenWrt 的 AX3000T 路由器一直管着全家的网，出国的东西也都从它走。最近这阵子它越来越不靠谱，代理动不动就断一截，网页转半天打不开。1 月 2 日下午一点多，我先在微信里让它去查，路由器上刷的那套东西到底为什么老失效、普遍都是些什么原因，顺便把之前专门给 Claude 加的那套优化删掉——如果那玩意儿很吃资源的话。到了傍晚六点，我越想越觉得不能这么缝缝补补下去，干脆又提了一次彻底的重构：这台路由器别再动不动重启把网弄成断断续续的，追求稳定，真要说重启，也只该有两个理由，VPN 到期没续费，或者校园网到期了；后台要能一键导入 VPN、能换当前节点；用国内的..."/><meta property="og:description" content="AI 写成 家里那台刷了 OpenWrt 的 AX3000T 路由器一直管着全家的网，出国的东西也都从它走。最近这阵子它越来越不靠谱，代理动不动就断一截，网页转半天打不开。1 月 2 日下午一点多，我先在微信里让它去查，路由器上刷的那套东西到底为什么老失效、普遍都是些什么原因，顺便把之前专门给 Claude 加的那套优化删掉——如果那玩意儿很吃资源的话。到了傍晚六点，我越想越觉得不能这么缝缝补补下去，干脆又提了一次彻底的重构：这台路由器别再动不动重启把网弄成断断续续的，追求稳定，真要说重启，也只该有两个理由，VPN 到期没续费，或者校园网到期了；后台要能一键导入 VPN、能换当前节点；用国内的..."/><meta property="og:image:alt" content="AI 写成 家里那台刷了 OpenWrt 的 AX3000T 路由器一直管着全家的网，出国的东西也都从它走。最近这阵子它越来越不靠谱，代理动不动就断一截，网页转半天打不开。1 月 2 日下午一点多，我先在微信里让它去查，路由器上刷的那套东西到底为什么老失效、普遍都是些什么原因，顺便把之前专门给 Claude 加的那套优化删掉——如果那玩意儿很吃资源的话。到了傍晚六点，我越想越觉得不能这么缝缝补补下去，干脆又提了一次彻底的重构：这台路由器别再动不动重启把网弄成断断续续的，追求稳定，真要说重启，也只该有两个理由，VPN 到期没续费，或者校园网到期了；后台要能一键导入 VPN、能换当前节点；用国内的..."/><meta property="og:image" content="https://wwu.zz.cd/static/og-image.png"/><meta property="og:image:url" content="https://wwu.zz.cd/static/og-image.png"/><meta name="twitter:image" content="https://wwu.zz.cd/static/og-image.png"/><meta property="og:image:type" content="image/.png"/><meta property="twitter:domain" content="wwu.zz.cd"/><meta property="og:url" content="https://wwu.zz.cd/路由器重构"/><meta property="twitter:url" content="https://wwu.zz.cd/路由器重构"/><link rel="icon" href="./static/icon.png"/><meta name="description" content="AI 写成 家里那台刷了 OpenWrt 的 AX3000T 路由器一直管着全家的网，出国的东西也都从它走。最近这阵子它越来越不靠谱，代理动不动就断一截，网页转半天打不开。1 月 2 日下午一点多，我先在微信里让它去查，路由器上刷的那套东西到底为什么老失效、普遍都是些什么原因，顺便把之前专门给 Claude 加的那套优化删掉——如果那玩意儿很吃资源的话。到了傍晚六点，我越想越觉得不能这么缝缝补补下去，干脆又提了一次彻底的重构：这台路由器别再动不动重启把网弄成断断续续的，追求稳定，真要说重启，也只该有两个理由，VPN 到期没续费，或者校园网到期了；后台要能一键导入 VPN、能换当前节点；用国内的..."/><link href="./index.css" rel="stylesheet" type="text/css" data-persist="true"/><style>.expand-button {
+  position: absolute;
+  display: flex;
+  float: right;
+  padding: 0.4rem;
+  margin: 0.3rem;
+  right: 0;
+  color: var(--gray);
+  border-color: var(--dark);
+  background-color: var(--light);
+  border: 1px solid;
+  border-radius: 5px;
+  opacity: 0;
+  transition: 0.2s;
+}
+.expand-button > svg {
+  fill: var(--light);
+  filter: contrast(0.3);
+}
+.expand-button:hover {
+  cursor: pointer;
+  border-color: var(--secondary);
+}
+.expand-button:focus {
+  outline: 0;
+}
+
+pre:hover > .expand-button {
+  opacity: 1;
+  transition: 0.2s;
+}
+
+#mermaid-container {
+  position: fixed;
+  contain: layout;
+  z-index: 999;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  display: none;
+  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.5);
+}
+#mermaid-container.active {
+  display: inline-block;
+}
+#mermaid-container > #mermaid-space {
+  border: 1px solid var(--lightgray);
+  background-color: var(--light);
+  border-radius: 5px;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  height: 80vh;
+  width: 80vw;
+  overflow: hidden;
+}
+#mermaid-container > #mermaid-space > .mermaid-content {
+  position: relative;
+  transform-origin: 0 0;
+  transition: transform 0.1s ease;
+  overflow: visible;
+  min-height: 200px;
+  min-width: 200px;
+}
+#mermaid-container > #mermaid-space > .mermaid-content pre {
+  margin: 0;
+  border: none;
+}
+#mermaid-container > #mermaid-space > .mermaid-content svg {
+  max-width: none;
+  height: auto;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls {
+  position: absolute;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  background: var(--light);
+  border: 1px solid var(--lightgray);
+  border-radius: 6px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 2;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--lightgray);
+  background: var(--light);
+  color: var(--dark);
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-family: var(--bodyFont);
+  transition: all 0.2s ease;
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:hover {
+  background: var(--lightgray);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:active {
+  transform: translateY(1px);
+}
+#mermaid-container > #mermaid-space > .mermaid-controls .mermaid-control-button:nth-child(2) {
+  width: auto;
+  padding: 0 12px;
+  font-size: 14px;
+}
+/*# sourceMappingURL=data:application/json;charset=utf-8;base64,eyJ2ZXJzaW9uIjozLCJzb3VyY2VSb290IjoiQzpcXFVzZXJzXFwwMDAwXFwubWluaW1heFxcYnVubnlcXHNwYWNlc1xcT2JzaWRpYW4t5Liq5Lq6572R56uZLTk2YzgzNTZhLTA0ZjYtNDJiMS1iYzUxLWEwOGM3NDMyOWU5ZlxcYXJ0aWZhY3RzXFxkNDIzNjg3YS1PYnNpZGlhbi3nvZHnq5nmkK3lu7rkuI7pmpDol4/mj5Lku7ZcXHNpdGVcXHF1YXJ0elxcY29tcG9uZW50c1xcc3R5bGVzIiwic291cmNlcyI6WyJtZXJtYWlkLmlubGluZS5zY3NzIl0sIm5hbWVzIjpbXSwibWFwcGluZ3MiOiJBQUFBO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFHRjtFQUNFOzs7QUFLRjtFQUNFO0VBQ0E7OztBQUlKO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTs7QUFFQTtFQUNFOztBQUdGO0VBQ0U7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBOztBQUdGO0VBQ0U7RUFDQTs7QUFJSjtFQUNFO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7O0FBRUE7RUFDRTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBO0VBQ0E7RUFDQTtFQUNBOztBQUVBO0VBQ0U7O0FBR0Y7RUFDRTs7QUFJRjtFQUNFO0VBQ0E7RUFDQSIsInNvdXJjZXNDb250ZW50IjpbIi5leHBhbmQtYnV0dG9uIHtcbiAgcG9zaXRpb246IGFic29sdXRlO1xuICBkaXNwbGF5OiBmbGV4O1xuICBmbG9hdDogcmlnaHQ7XG4gIHBhZGRpbmc6IDAuNHJlbTtcbiAgbWFyZ2luOiAwLjNyZW07XG4gIHJpZ2h0OiAwOyAvLyBOT1RFOiByaWdodCB3aWxsIGJlIHNldCBpbiBtZXJtYWlkLmlubGluZS50c1xuICBjb2xvcjogdmFyKC0tZ3JheSk7XG4gIGJvcmRlci1jb2xvcjogdmFyKC0tZGFyayk7XG4gIGJhY2tncm91bmQtY29sb3I6IHZhcigtLWxpZ2h0KTtcbiAgYm9yZGVyOiAxcHggc29saWQ7XG4gIGJvcmRlci1yYWRpdXM6IDVweDtcbiAgb3BhY2l0eTogMDtcbiAgdHJhbnNpdGlvbjogMC4ycztcblxuICAmID4gc3ZnIHtcbiAgICBmaWxsOiB2YXIoLS1saWdodCk7XG4gICAgZmlsdGVyOiBjb250cmFzdCgwLjMpO1xuICB9XG5cbiAgJjpob3ZlciB7XG4gICAgY3Vyc29yOiBwb2ludGVyO1xuICAgIGJvcmRlci1jb2xvcjogdmFyKC0tc2Vjb25kYXJ5KTtcbiAgfVxuXG4gICY6Zm9jdXMge1xuICAgIG91dGxpbmU6IDA7XG4gIH1cbn1cblxucHJlIHtcbiAgJjpob3ZlciA+IC5leHBhbmQtYnV0dG9uIHtcbiAgICBvcGFjaXR5OiAxO1xuICAgIHRyYW5zaXRpb246IDAuMnM7XG4gIH1cbn1cblxuI21lcm1haWQtY29udGFpbmVyIHtcbiAgcG9zaXRpb246IGZpeGVkO1xuICBjb250YWluOiBsYXlvdXQ7XG4gIHotaW5kZXg6IDk5OTtcbiAgbGVmdDogMDtcbiAgdG9wOiAwO1xuICB3aWR0aDogMTAwdnc7XG4gIGhlaWdodDogMTAwdmg7XG4gIG92ZXJmbG93OiBoaWRkZW47XG4gIGRpc3BsYXk6IG5vbmU7XG4gIGJhY2tkcm9wLWZpbHRlcjogYmx1cig0cHgpO1xuICBiYWNrZ3JvdW5kOiByZ2JhKDAsIDAsIDAsIDAuNSk7XG5cbiAgJi5hY3RpdmUge1xuICAgIGRpc3BsYXk6IGlubGluZS1ibG9jaztcbiAgfVxuXG4gICYgPiAjbWVybWFpZC1zcGFjZSB7XG4gICAgYm9yZGVyOiAxcHggc29saWQgdmFyKC0tbGlnaHRncmF5KTtcbiAgICBiYWNrZ3JvdW5kLWNvbG9yOiB2YXIoLS1saWdodCk7XG4gICAgYm9yZGVyLXJhZGl1czogNXB4O1xuICAgIHBvc2l0aW9uOiBmaXhlZDtcbiAgICB0b3A6IDUwJTtcbiAgICBsZWZ0OiA1MCU7XG4gICAgdHJhbnNmb3JtOiB0cmFuc2xhdGUoLTUwJSwgLTUwJSk7XG4gICAgaGVpZ2h0OiA4MHZoO1xuICAgIHdpZHRoOiA4MHZ3O1xuICAgIG92ZXJmbG93OiBoaWRkZW47XG5cbiAgICAmID4gLm1lcm1haWQtY29udGVudCB7XG4gICAgICBwb3NpdGlvbjogcmVsYXRpdmU7XG4gICAgICB0cmFuc2Zvcm0tb3JpZ2luOiAwIDA7XG4gICAgICB0cmFuc2l0aW9uOiB0cmFuc2Zvcm0gMC4xcyBlYXNlO1xuICAgICAgb3ZlcmZsb3c6IHZpc2libGU7XG4gICAgICBtaW4taGVpZ2h0OiAyMDBweDtcbiAgICAgIG1pbi13aWR0aDogMjAwcHg7XG5cbiAgICAgIHByZSB7XG4gICAgICAgIG1hcmdpbjogMDtcbiAgICAgICAgYm9yZGVyOiBub25lO1xuICAgICAgfVxuXG4gICAgICBzdmcge1xuICAgICAgICBtYXgtd2lkdGg6IG5vbmU7XG4gICAgICAgIGhlaWdodDogYXV0bztcbiAgICAgIH1cbiAgICB9XG5cbiAgICAmID4gLm1lcm1haWQtY29udHJvbHMge1xuICAgICAgcG9zaXRpb246IGFic29sdXRlO1xuICAgICAgYm90dG9tOiAyMHB4O1xuICAgICAgcmlnaHQ6IDIwcHg7XG4gICAgICBkaXNwbGF5OiBmbGV4O1xuICAgICAgZ2FwOiA4cHg7XG4gICAgICBwYWRkaW5nOiA4cHg7XG4gICAgICBiYWNrZ3JvdW5kOiB2YXIoLS1saWdodCk7XG4gICAgICBib3JkZXI6IDFweCBzb2xpZCB2YXIoLS1saWdodGdyYXkpO1xuICAgICAgYm9yZGVyLXJhZGl1czogNnB4O1xuICAgICAgYm94LXNoYWRvdzogMCAycHggNHB4IHJnYmEoMCwgMCwgMCwgMC4xKTtcbiAgICAgIHotaW5kZXg6IDI7XG5cbiAgICAgIC5tZXJtYWlkLWNvbnRyb2wtYnV0dG9uIHtcbiAgICAgICAgZGlzcGxheTogZmxleDtcbiAgICAgICAgYWxpZ24taXRlbXM6IGNlbnRlcjtcbiAgICAgICAganVzdGlmeS1jb250ZW50OiBjZW50ZXI7XG4gICAgICAgIHdpZHRoOiAzMnB4O1xuICAgICAgICBoZWlnaHQ6IDMycHg7XG4gICAgICAgIHBhZGRpbmc6IDA7XG4gICAgICAgIGJvcmRlcjogMXB4IHNvbGlkIHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0KTtcbiAgICAgICAgY29sb3I6IHZhcigtLWRhcmspO1xuICAgICAgICBib3JkZXItcmFkaXVzOiA0cHg7XG4gICAgICAgIGN1cnNvcjogcG9pbnRlcjtcbiAgICAgICAgZm9udC1zaXplOiAxNnB4O1xuICAgICAgICBmb250LWZhbWlseTogdmFyKC0tYm9keUZvbnQpO1xuICAgICAgICB0cmFuc2l0aW9uOiBhbGwgMC4ycyBlYXNlO1xuXG4gICAgICAgICY6aG92ZXIge1xuICAgICAgICAgIGJhY2tncm91bmQ6IHZhcigtLWxpZ2h0Z3JheSk7XG4gICAgICAgIH1cblxuICAgICAgICAmOmFjdGl2ZSB7XG4gICAgICAgICAgdHJhbnNmb3JtOiB0cmFuc2xhdGVZKDFweCk7XG4gICAgICAgIH1cblxuICAgICAgICAvLyBTdHlsZSB0aGUgcmVzZXQgYnV0dG9uIGRpZmZlcmVudGx5XG4gICAgICAgICY6bnRoLWNoaWxkKDIpIHtcbiAgICAgICAgICB3aWR0aDogYXV0bztcbiAgICAgICAgICBwYWRkaW5nOiAwIDEycHg7XG4gICAgICAgICAgZm9udC1zaXplOiAxNHB4O1xuICAgICAgICB9XG4gICAgICB9XG4gICAgfVxuICB9XG59XG4iXX0= */</style><link href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" rel="stylesheet" type="text/css" data-persist="true"/><script src="./prescript.js" type="application/javascript" data-persist="true"></script><script type="application/javascript" data-persist="true">const fetchData = fetch("./static/contentIndex.json").then(data => data.json())</script><link rel="alternate" type="application/rss+xml" title="RSS 订阅（RSS 2.0）" href="https://wwu.zz.cd/index.xml"/><link rel="alternate" type="application/atom+xml" title="Atom 订阅" href="https://wwu.zz.cd/feed.xml"/></head><body data-slug="路由器重构"><div id="quartz-root" class="page"><div id="quartz-body"><div class="center"><div class="page-header"><div class="popover-hint"><nav class="breadcrumb-container" aria-label="breadcrumbs"><div class="breadcrumb-element"><a href="./">首页</a><p> ❯ </p></div><div class="breadcrumb-element"><a href>路由器重构</a></div></nav><div class="title-row"><h1 class="article-title">路由器重构</h1><div class="feed-pill" data-feed-pill="true"><span class="feed-pill__bg" aria-hidden="true"></span><button class="feed-pill__toggle" type="button" aria-label="全站 · 订阅源" aria-expanded="false" title="全站 · 订阅源"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M6.18 17.82a2.18 2.18 0 1 1-4.36 0 2.18 2.18 0 0 1 4.36 0M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1Z"></path></svg></button><div class="feed-pill__panel"><a class="feed-pill__link" href="https://wwu.zz.cd/index.xml" data-router-ignore title="https://wwu.zz.cd/index.xml">https://wwu.zz.cd/index.xml</a><button class="feed-pill__copy" type="button" data-copy="https://wwu.zz.cd/index.xml" aria-label="复制订阅链接" title="复制订阅链接"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M16 1H4a2 2 0 0 0-2 2v14h2V3h12V1Zm3 4H8a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2Zm0 16H8V7h11v14Z"></path></svg></button></div><span class="feed-pill__tip" role="status" aria-live="polite"></span><script>
+if (!window.__wwuFeedPillReady) {
+  window.__wwuFeedPillReady = true
+
+  const feedPillCloseAll = (except) => {
+    document.querySelectorAll("[data-feed-pill].is-open").forEach((el) => {
+      if (except && el.contains(except)) return
+      el.classList.remove("is-open")
+      const btn = el.querySelector(".feed-pill__toggle")
+      if (btn) btn.setAttribute("aria-expanded", "false")
+    })
+  }
+
+  const feedPillCopy = async (text) => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text)
+        return true
+      }
+    } catch (e) {
+      // 继续走兜底方案
+    }
+    try {
+      const ta = document.createElement("textarea")
+      ta.value = text
+      ta.setAttribute("readonly", "")
+      ta.style.position = "fixed"
+      ta.style.top = "-1000px"
+      ta.style.opacity = "0"
+      document.body.appendChild(ta)
+      ta.select()
+      const ok = document.execCommand("copy")
+      document.body.removeChild(ta)
+      return ok
+    } catch (e) {
+      return false
+    }
+  }
+
+  const setupFeedPills = () => {
+    document.addEventListener("click", async (ev) => {
+      const target = ev.target
+      if (!target || typeof target.closest !== "function") return
+
+      // 复制按钮
+      const copyBtn = target.closest(".feed-pill__copy")
+      if (copyBtn) {
+        ev.preventDefault()
+        ev.stopPropagation()
+        const pill = copyBtn.closest("[data-feed-pill]")
+        const url = copyBtn.getAttribute("data-copy") || ""
+        const ok = await feedPillCopy(url)
+        const tip = pill ? pill.querySelector(".feed-pill__tip") : null
+        if (tip) {
+          tip.textContent = ok ? "已复制" : "复制失败"
+          if (pill) pill.classList.add("is-copied")
+          window.setTimeout(() => {
+            if (tip) tip.textContent = ""
+            if (pill) pill.classList.remove("is-copied")
+          }, 1800)
+        }
+        return
+      }
+
+      // 小圆按钮：点击展开 / 收起
+      const toggle = target.closest(".feed-pill__toggle")
+      if (toggle) {
+        ev.preventDefault()
+        const pill = toggle.closest("[data-feed-pill]")
+        if (!pill) return
+        const open = !pill.classList.contains("is-open")
+        feedPillCloseAll(pill)
+        pill.classList.toggle("is-open", open)
+        toggle.setAttribute("aria-expanded", open ? "true" : "false")
+        return
+      }
+
+      // 点别处收起
+      feedPillCloseAll()
+    })
+
+    document.addEventListener("keydown", (ev) => {
+      if (ev.key !== "Escape") return
+      const open = document.querySelector("[data-feed-pill].is-open")
+      if (!open) return
+      open.classList.remove("is-open")
+      const btn = open.querySelector(".feed-pill__toggle")
+      if (btn) {
+        btn.setAttribute("aria-expanded", "false")
+        btn.focus()
+      }
+    })
+
+    // 鼠标移出胶囊时收起
+    document.addEventListener("mouseout", (ev) => {
+      const target = ev.target
+      if (!target || typeof target.closest !== "function") return
+      const pill = target.closest("[data-feed-pill]")
+      if (!pill) return
+      const related = ev.relatedTarget
+      if (related && pill.contains(related)) return
+      if (document.activeElement && pill.contains(document.activeElement)) return
+      pill.classList.remove("is-open")
+      const btn = pill.querySelector(".feed-pill__toggle")
+      if (btn) btn.setAttribute("aria-expanded", "false")
+    })
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", setupFeedPills)
+  } else {
+    setupFeedPills()
+  }
+}
+</script></div></div><p show-comma="true" class="content-meta"><time datetime="2027-01-02T16:03:14.643Z">2027年1月03日</time><span>14分钟阅读</span></p></div></div><article class="popover-hint"><p><span class="ai-badge">AI 写成</span></p>
+<p>家里那台刷了 OpenWrt 的 AX3000T 路由器一直管着全家的网，出国的东西也都从它走。最近这阵子它越来越不靠谱，代理动不动就断一截，网页转半天打不开。1 月 2 日下午一点多，我先在微信里让它去查，路由器上刷的那套东西到底为什么老失效、普遍都是些什么原因，顺便把之前专门给 Claude 加的那套优化删掉——如果那玩意儿很吃资源的话。到了傍晚六点，我越想越觉得不能这么缝缝补补下去，干脆又提了一次彻底的重构：这台路由器别再动不动重启把网弄成断断续续的，追求稳定，真要说重启，也只该有两个理由，VPN 到期没续费，或者校园网到期了；后台要能一键导入 VPN、能换当前节点；用国内的服务就直连，用国外的网络再自动走 VPN；没必要的、妨碍稳定的功能全部删掉。</p>
+<p>助手先连上路由器看现场。机器倒是快二十六天没重启过，可闪存处于只读状态，可用内存只剩十几兆。再翻日志，断断续续的根子不止一个，是好几层叠在一起。最底下的是内存不够，系统日志里 xray 被内存不足直接杀掉至少四次，全集中在上线后的第二十到二十四天。12 月 25 号闪存还出过一次 NAND 写失败，整块存储被切成只读，之后的改动全靠内存里的临时目录撑着，表面上能用，其实只要一断电重启，配置就全没了。真正让网络一会儿通一会儿断的是那一堆「自动修复」脚本：健康检查每两分钟探一次，不通就强制刷新；刷新脚本一试不通，就在四个备用配置和回滚之间来回换，最多能把 xray 重启六次；过二十分钟健康检查又试着切回自动模式，不行再降级，又重启两轮。日志里降级、刷新、恢复这几个词反复刷屏，就是它在不停地重启。导火索是 12 月 31 号晚上九点多，本地面板把节点选择固定成了单独一个台湾家宽节点，连给 Claude 专门开的通道也走这同一个节点，那个节点是动态 IP，本身就会间歇挂掉，它一出问题整台路由器的网就跟着抖。另外还有几件拖后腿的事：早就弃用的旧订阅每天还在拉一次，每次拖上一两分钟，还生成一堆假的公告节点；二十个节点里只有六个 TCP 真能连上；国外域名的 DNS 也交给代理出口去解析，节点一抖解析全超时，断流被放大了一圈。</p>
+<p>Claude 那套专门优化也找齐了：一条单独的出站、一个只给它用的本地端口、它自己的候选节点和域名路由、每两分钟探测一次的健康检查、每五分钟跑一次的守护脚本，还有一份三百多 KB 的告警日志。全删掉，旧的脚本和备份留着，改完再测，本地代理端口连采二十八次全通，耗时半秒到两秒，xray 也不再循环重启了。顺手把节点选择改回三个节点互相备份，停掉那个旧订阅，把刷新流程砍短。不过这一轮改动都还在内存里，闪存还是只读，重启一次就全回去了，所以傍晚那次重构才是真正要动刀的地方。</p>
+<p>重构的第一步不是写新东西，是把整个系统覆盖层（十七点七兆）先备份到本机，然后重启一次让系统自己恢复。开机的时候文件系统做了恢复，闪存真的变回可写了，这才把新架构正正经经写进闪存。新架构里 xray 只保留单节点出站，不再有自动均衡、定时探测、降级池那一套；配置由一个小脚本生成，先写到临时位置，跑一遍 xray 自带的配置检查通过才替换，启动后确认端口真的在监听，失败就自动回滚。分流交给防火墙和 xray 一起做：防火墙只把局域网里的 TCP 交给 xray，xray 里面把国内域名、国内 IP 和节点自己的域名放行直连，其余的全走节点；DNS 也分开，国内域名用 223.5.5.5 直接解析，国外域名用 8.8.8.8 的加密 DNS 走代理出去。定时任务删到只剩两条：一条每两分钟看校园网认证掉没掉、掉了就重新登录，一条每两分钟补一下防火墙规则，只补规则、不碰 xray。自动自愈的重启全部取消，节点失效或者订阅到期只在后台显示状态，由人决定怎么办。旧的健康检查、刷新、生成脚本、Claude 守护、偏好文件、一堆备用配置全挪进一个 legacy 目录留底，原来的代理目录只剩可执行文件、两个 Geo 数据文件、当前配置和防火墙规则。</p>
+<p>后台新加了一个 /vpn/ 页面和一个后端接口。可以粘贴订阅链接，也可以粘贴 vless、vmess、ss 的节点分享链接，多行也行，它会自动解析、把机场塞进来的「剩余流量」「到期时间」公告假节点过滤掉、保留原来的节点、生成配置并生效；节点列表里列着全部节点，点一下就能切换，实测一次三到五秒，包括重启 xray 和等端口监听确认；页面上还能看当前节点、出口地区和延迟、订阅到期日、已用和总流量、校园网认证状态、最近启用时间和可用内存，也有更新订阅的按钮，走代理去抓五到二十秒。整套接口从登录、没登录被拒、查状态、探测、切换、填一个不存在的节点编号（直接提示节点不存在，不重启）、粘贴单个节点导入、更新订阅到退出登录都实际跑过，页面在真浏览器里也渲染正常。清理的效果也看得出来：交换分区原来已经用了 23MB，现在只有零到一兆；系统可用内存从长期六到八兆回到十三到二十兆。重启完四十三秒能连上，xray 只启动一次，防火墙规则自己加载，定时任务也自己跑起来。在电脑上经路由器测，google、youtube、github 都通，出口是台湾的节点；百度、哔哩哔哩、淘宝都走本地宽带直连。</p>
+<p>重构完后台显示旧订阅 1 月 10 号到期，还剩九天，我本来还想着记得续费。结果晚上七点四十八分，出口又不通了。查下来当时选中的那个台湾 CDN 节点，入口域名已经连不上，xray 日志里全是拨号失败；旧订阅里剩下的节点也大多失效，所以不是面板或路由器的问题，就是那批节点不行了。我干脆发了一个新订阅链接过去，让它用这个，挑最快的。它顺手发现旧订阅的域名已经被 DNS 污染，直连肯定失败，而新订阅的域名直连半秒就能下完，于是把抓订阅的顺序改成了先直连（给八秒超时），不行再走当前代理，最后再用 223.5.5.5 解析兜底，以后换订阅不用再指望当前节点还活着。新订阅导进来四十六个节点，显示三百 GB、二月一号到期。它没有拿线上服务去试，而是给每个节点临时起一个极简的 xray 实例单独测：十二个 vmess 节点全部不通，三十四个 ss 节点全都能用；再挑最快的几个拿八兆的文件跑两轮，香港S01 七点一兆每秒最快，后面是香港S02 七点零五、S03 六点九四、S05 六点七八，新加坡两个五点三六和五点八七。最后切到了香港S01，也是正常倍率。切完再测，google 零点二三秒、youtube 零点四八秒，出口在香港；百度零点一四秒，走的是本地移动宽带的直连出口。后台状态也跟着对上了：运行中、当前节点香港S01、出口香港延迟一百七十一毫秒、订阅二月一号到期还剩三十一天、流量零比三百 GB、校园网已认证、节点四十六个。新机场的公告节点写的是「过期时间」而不是「套餐到期」，到期日那一栏也跟着兼容了。测速脚本留在路由器上，以后节点又变慢可以直接再跑一遍。</p>
+<p>折腾这一天下来，我最大的感受是「自动修复」如果不设边界，有时候比不修还糟。原来那套脚本每个单看都挺合理：探到不通就刷一下，刷不到就换个配置，过一会儿再试回来；可它们叠在一起，加上内存不够和闪存只读，就变成了二十分钟一轮的重启循环，网当然断断续续。这次把路由器能自己做的决定缩到只剩校园网到期重登和补防火墙规则两件，剩下的状态只报给我看，人再决定，反而稳了。还有个细节是先备份再重启、重启让它自己把只读的闪存修回来，再往闪存里写，要是上来就改，重启一次全白干。配置先过检查、失败就回滚也让人放心，毕竟路由器一断，远程这边就什么也干不了了。现在剩下要记着的是：路由器平时不会再自己重启，只有我点导入、切换或者更新订阅的时候 xray 会重启三到五秒；哪天代理整个失效了，别只点更新订阅，用一键导入把新的订阅或节点链接贴进去就行；以及二月一号之前记得续费。</p></article></div></div></div></body><script type="application/javascript" data-persist="true">function n(){let t=this.parentElement;t.classList.toggle("is-collapsed");let e=t.getElementsByClassName("callout-content")[0];if(!e)return;let l=t.classList.contains("is-collapsed");e.style.gridTemplateRows=l?"0fr":"1fr"}function c(){let t=document.getElementsByClassName("callout is-collapsible");for(let e of t){let l=e.getElementsByClassName("callout-title")[0],s=e.getElementsByClassName("callout-content")[0];if(!l||!s)continue;l.addEventListener("click",n),window.addCleanup(()=>l.removeEventListener("click",n));let o=e.classList.contains("is-collapsed");s.style.gridTemplateRows=o?"0fr":"1fr"}}document.addEventListener("nav",c);
+</script><script type="module" data-persist="true">function E(a,e){if(!a)return;function t(o){o.target===this&&(o.preventDefault(),o.stopPropagation(),e())}function n(o){o.key.startsWith("Esc")&&(o.preventDefault(),e())}a?.addEventListener("click",t),window.addCleanup(()=>a?.removeEventListener("click",t)),document.addEventListener("keydown",n),window.addCleanup(()=>document.removeEventListener("keydown",n))}function f(a){for(;a.firstChild;)a.removeChild(a.firstChild)}var m=class{constructor(e,t){this.container=e;this.content=t;this.setupEventListeners(),this.setupNavigationControls(),this.resetTransform()}isDragging=!1;startPan={x:0,y:0};currentPan={x:0,y:0};scale=1;MIN_SCALE=.5;MAX_SCALE=3;cleanups=[];setupEventListeners(){let e=this.onMouseDown.bind(this),t=this.onMouseMove.bind(this),n=this.onMouseUp.bind(this),o=this.onTouchStart.bind(this),r=this.onTouchMove.bind(this),i=this.onTouchEnd.bind(this),s=this.resetTransform.bind(this);this.container.addEventListener("mousedown",e),document.addEventListener("mousemove",t),document.addEventListener("mouseup",n),this.container.addEventListener("touchstart",o,{passive:!1}),document.addEventListener("touchmove",r,{passive:!1}),document.addEventListener("touchend",i),window.addEventListener("resize",s),this.cleanups.push(()=>this.container.removeEventListener("mousedown",e),()=>document.removeEventListener("mousemove",t),()=>document.removeEventListener("mouseup",n),()=>this.container.removeEventListener("touchstart",o),()=>document.removeEventListener("touchmove",r),()=>document.removeEventListener("touchend",i),()=>window.removeEventListener("resize",s))}cleanup(){for(let e of this.cleanups)e()}setupNavigationControls(){let e=document.createElement("div");e.className="mermaid-controls";let t=this.createButton("+",()=>this.zoom(.1)),n=this.createButton("-",()=>this.zoom(-.1)),o=this.createButton("Reset",()=>this.resetTransform());e.appendChild(n),e.appendChild(o),e.appendChild(t),this.container.appendChild(e)}createButton(e,t){let n=document.createElement("button");return n.textContent=e,n.className="mermaid-control-button",n.addEventListener("click",t),window.addCleanup(()=>n.removeEventListener("click",t)),n}onMouseDown(e){e.button===0&&(this.isDragging=!0,this.startPan={x:e.clientX-this.currentPan.x,y:e.clientY-this.currentPan.y},this.container.style.cursor="grabbing")}onMouseMove(e){this.isDragging&&(e.preventDefault(),this.currentPan={x:e.clientX-this.startPan.x,y:e.clientY-this.startPan.y},this.updateTransform())}onMouseUp(){this.isDragging=!1,this.container.style.cursor="grab"}onTouchStart(e){if(e.touches.length!==1)return;this.isDragging=!0;let t=e.touches[0];this.startPan={x:t.clientX-this.currentPan.x,y:t.clientY-this.currentPan.y}}onTouchMove(e){if(!this.isDragging||e.touches.length!==1)return;e.preventDefault();let t=e.touches[0];this.currentPan={x:t.clientX-this.startPan.x,y:t.clientY-this.startPan.y},this.updateTransform()}onTouchEnd(){this.isDragging=!1}zoom(e){let t=Math.min(Math.max(this.scale+e,this.MIN_SCALE),this.MAX_SCALE),n=this.content.getBoundingClientRect(),o=n.width/2,r=n.height/2,i=t-this.scale;this.currentPan.x-=o*i,this.currentPan.y-=r*i,this.scale=t,this.updateTransform()}updateTransform(){this.content.style.transform=`translate(${this.currentPan.x}px, ${this.currentPan.y}px) scale(${this.scale})`}resetTransform(){let t=this.content.querySelector("svg").getBoundingClientRect(),n=t.width/this.scale,o=t.height/this.scale;this.scale=1,this.currentPan={x:(this.container.clientWidth-n)/2,y:(this.container.clientHeight-o)/2},this.updateTransform()}},T=["--secondary","--tertiary","--gray","--light","--lightgray","--highlight","--dark","--darkgray","--codeFont"],y;document.addEventListener("nav",async()=>{let e=document.querySelector(".center").querySelectorAll("code.mermaid");if(e.length===0)return;y||=await import("https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.4.0/mermaid.esm.min.mjs");let t=y.default,n=new WeakMap;for(let r of e)n.set(r,r.innerText);async function o(){for(let s of e){s.removeAttribute("data-processed");let c=n.get(s);c&&(s.innerHTML=c)}let r=T.reduce((s,c)=>(s[c]=window.getComputedStyle(document.documentElement).getPropertyValue(c),s),{}),i=document.documentElement.getAttribute("saved-theme")==="dark";t.initialize({startOnLoad:!1,securityLevel:"loose",theme:i?"dark":"base",themeVariables:{fontFamily:r["--codeFont"],primaryColor:r["--light"],primaryTextColor:r["--darkgray"],primaryBorderColor:r["--tertiary"],lineColor:r["--darkgray"],secondaryColor:r["--secondary"],tertiaryColor:r["--tertiary"],clusterBkg:r["--light"],edgeLabelBackground:r["--highlight"]}}),await t.run({nodes:e})}await o(),document.addEventListener("themechange",o),window.addCleanup(()=>document.removeEventListener("themechange",o));for(let r=0;r<e.length;r++){let v=function(){let g=l.querySelector("#mermaid-space"),h=l.querySelector(".mermaid-content");if(!h)return;f(h);let w=i.querySelector("svg").cloneNode(!0);h.appendChild(w),l.classList.add("active"),g.style.cursor="grab",u=new m(g,h)},M=function(){l.classList.remove("active"),u?.cleanup(),u=null},i=e[r],s=i.parentElement,c=s.querySelector(".clipboard-button"),d=s.querySelector(".expand-button"),p=window.getComputedStyle(c),L=c.offsetWidth+parseFloat(p.marginLeft||"0")+parseFloat(p.marginRight||"0");d.style.right=`calc(${L}px + 0.3rem)`,s.prepend(d);let l=s.querySelector("#mermaid-container");if(!l)return;let u=null;d.addEventListener("click",v),E(l,M),window.addCleanup(()=>{u?.cleanup(),d.removeEventListener("click",v)})}});
+</script><script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/copy-tex.min.js" type="application/javascript" data-persist="true"></script><script src="./postscript.js" type="module" data-persist="true"></script></html>
